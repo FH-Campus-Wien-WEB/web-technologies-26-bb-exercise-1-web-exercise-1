@@ -11,14 +11,10 @@
         /*Styles are in the styles.css file */
     </style>
     <script>
-        function reverseString(s) {
-            return s.split("").reverse().join("");
-        }
-
         window.onload = function () {
             const xhr = new XMLHttpRequest()
             xhr.onload = function () {
-                const bodyElement = document.querySelector("body")
+               // const bodyElement = document.querySelector("body")
                 const listEl = document.querySelector('ul');
                 if (xhr.status == 200) {
                     /* Part 2: Build the HTML elements here and append them to the body */
@@ -59,11 +55,16 @@
 </head>
 
 <body>
+    <header>
+        <div class="header">
+            <h1>Exercise 1: Movies</h1>
+        </div>
+    </header>
     <main>
-        <div class="header"><h1>Movies</h1></div>
         <ul>
         </ul>
     </main>
+    <footer></footer>
 </body>
 
 </html>

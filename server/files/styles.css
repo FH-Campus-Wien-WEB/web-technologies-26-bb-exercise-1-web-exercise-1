@@ -34,7 +34,7 @@ ul {
     margin: 0;
 }
 
-main {
+main, header {
     max-width: 1000px;
     margin: 0 auto;
     padding: 20px;
@@ -67,6 +67,9 @@ h1, h2 {
 }
 
 .header {
-    background-color: #DBA506;
-    padding: 20px 0;
+    padding: 1% 0;
+    margin-bottom: 2%;
+    border: solid 1px #DBA506;
+    text-align: center;
 }
+
