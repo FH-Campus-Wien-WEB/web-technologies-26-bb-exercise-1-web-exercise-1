@@ -1,31 +1,16 @@
-ul {
-    padding: 0;
-    margin: 0;
-}
-
-.movie {
-    list-style: none;
-    margin-bottom: 30px;
-}
-
 .movie-container {
     display: flex;
-    gap: 30px;
+    gap: 5%;
     align-items: flex-start;
 }
 
 .movie-image img {
-    width: 220px;
-    height: auto;
-    display: block;
+    width: 200px;
+    border-radius: 10%;
 }
 
 .movie-text h2 {
     margin-top: 0;
-}
-
-.movie-text p {
-    margin: 0 0 12px 0;
 }
 
 ul {
@@ -35,14 +20,9 @@ ul {
 }
 
 main, header {
-    max-width: 1000px;
+    max-width: 60%;
     margin: 0 auto;
-    padding: 20px;
-}
-
-.movie-image img {
-    width: 180px;
-    border-radius: 6px;
+    padding: 1%;
 }
 
 .movie-text p {
@@ -52,7 +32,7 @@ main, header {
 }
 
 .movie {
-    border-bottom: 1px solid #ddd;
+    border-bottom: 1px solid #DBA506;
     padding-bottom: 25px;
     margin-bottom: 25px;
 }
