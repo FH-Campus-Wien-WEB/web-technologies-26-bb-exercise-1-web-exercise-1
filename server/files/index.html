@@ -4,9 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
     <title>Movies!</title>
     <style>
         /* Part 3: Your styling goes here */
+        /*Styles are in the styles.css file */
     </style>
     <script>
         function reverseString(s) {
@@ -19,32 +21,32 @@
                 const bodyElement = document.querySelector("body")
                 const listEl = document.querySelector('ul');
                 if (xhr.status == 200) {
-		            /* Part 2: Build the HTML elements here and append them to the body */ 
-                  //  bodyElement.append(reverseString(xhr.responseText))
-                  const data = JSON.parse(xhr.responseText);
-                        data.forEach(movie => {
-                            listEl.insertAdjacentHTML('beforeend',`<h1>${movie.title}</h1>`);
-                            listEl.insertAdjacentHTML('beforeend',`<img src="${movie.poster}" alt="${movie.title} poster">`);
-                            listEl.insertAdjacentHTML('beforeend',`<p>Released: ${movie.released}</p>`);
-                            listEl.insertAdjacentHTML('beforeend',`<p> Runtime: ${movie.runtime}</p>`);
-                            listEl.insertAdjacentHTML('beforeend',`<p>Genre: ${movie.genres.join(", ")}</p>`);
-                            listEl.insertAdjacentHTML('beforeend',`<p>Directors:</p>`);
-                                                        movie.directors.forEach(director => {
-                            listEl.insertAdjacentHTML('beforeend', `<li>${director}</li>`);
-                            });
-                            listEl.insertAdjacentHTML('beforeend',`<p>Writers:</p>`);
-                                                        movie.writers.forEach(writer => {
-                            listEl.insertAdjacentHTML('beforeend', `<li>${writer}</li>`);
-                            });
-                            listEl.insertAdjacentHTML('beforeend',`<p>Actors:</p>`);
-                            movie.actors.forEach(actor => {
-                            listEl.insertAdjacentHTML('beforeend', `<li>${actor}</li>`);
-                            });
-                            listEl.insertAdjacentHTML('beforeend',`<p>Plot: ${movie.plot}</p>`);
-                            listEl.insertAdjacentHTML('beforeend',`<p>Metascore: ${movie.metascore}</p>`);
-                            listEl.insertAdjacentHTML('beforeend',`<p>Imdb Rating: ${movie.imdbRating}</p>`);
-                            listEl.insertAdjacentHTML('beforeend', `<br><br>`);
-                        });
+                    /* Part 2: Build the HTML elements here and append them to the body */
+                    //  bodyElement.append(reverseString(xhr.responseText))
+                    const data = JSON.parse(xhr.responseText);
+                    data.forEach(movie => {
+                        listEl.insertAdjacentHTML('beforeend', `
+    <li class="movie">
+        <div class="movie-container">
+            <div class="movie-image">
+                <img src="${movie.poster}" alt="${movie.title} poster">
+            </div>
+            <div class="movie-text">
+                <h2>${movie.title}</h2>
+                <p>Released: ${movie.released}</p>
+                <p>Runtime: ${movie.runtime} min</p>
+                <p>Genre: ${movie.genres.join(", ")}</p>
+                <p>Directors: ${movie.directors.join(", ")}</p>
+                <p>Writers: ${movie.writers.join(", ")}</p>
+                <p>Actors: ${movie.actors.join(", ")}</p>
+                <p>${movie.plot}</p>
+                <p>Metascore: ${movie.metascore}</p>
+                <p>IMDb Rating: ${movie.imdbRating}</p>
+            </div>
+        </div>
+    </li>
+`);
+                    });
                 } else {
                     bodyElement.append("Daten konnten nicht geladen werden, Status " + xhr.status + " - " + xhr.statusText)
                 }
@@ -58,8 +60,9 @@
 
 <body>
     <main>
-    <ul>
-    </ul>
+        <div class="header"><h1>Movies</h1></div>
+        <ul>
+        </ul>
     </main>
 </body>
 
