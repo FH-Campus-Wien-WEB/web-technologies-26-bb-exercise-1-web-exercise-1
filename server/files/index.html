@@ -17,9 +17,34 @@
             const xhr = new XMLHttpRequest()
             xhr.onload = function () {
                 const bodyElement = document.querySelector("body")
+                const listEl = document.querySelector('ul');
                 if (xhr.status == 200) {
 		            /* Part 2: Build the HTML elements here and append them to the body */ 
-                    bodyElement.append(reverseString(xhr.responseText))
+                  //  bodyElement.append(reverseString(xhr.responseText))
+                  const data = JSON.parse(xhr.responseText);
+                        data.forEach(movie => {
+                            listEl.insertAdjacentHTML('beforeend',`<h1>${movie.title}</h1>`);
+                            listEl.insertAdjacentHTML('beforeend',`<img src="${movie.poster}" alt="${movie.title} poster">`);
+                            listEl.insertAdjacentHTML('beforeend',`<p>Released: ${movie.released}</p>`);
+                            listEl.insertAdjacentHTML('beforeend',`<p> Runtime: ${movie.runtime}</p>`);
+                            listEl.insertAdjacentHTML('beforeend',`<p>Genre: ${movie.genres.join(", ")}</p>`);
+                            listEl.insertAdjacentHTML('beforeend',`<p>Directors:</p>`);
+                                                        movie.directors.forEach(director => {
+                            listEl.insertAdjacentHTML('beforeend', `<li>${director}</li>`);
+                            });
+                            listEl.insertAdjacentHTML('beforeend',`<p>Writers:</p>`);
+                                                        movie.writers.forEach(writer => {
+                            listEl.insertAdjacentHTML('beforeend', `<li>${writer}</li>`);
+                            });
+                            listEl.insertAdjacentHTML('beforeend',`<p>Actors:</p>`);
+                            movie.actors.forEach(actor => {
+                            listEl.insertAdjacentHTML('beforeend', `<li>${actor}</li>`);
+                            });
+                            listEl.insertAdjacentHTML('beforeend',`<p>Plot: ${movie.plot}</p>`);
+                            listEl.insertAdjacentHTML('beforeend',`<p>Metascore: ${movie.metascore}</p>`);
+                            listEl.insertAdjacentHTML('beforeend',`<p>Imdb Rating: ${movie.imdbRating}</p>`);
+                            listEl.insertAdjacentHTML('beforeend', `<br><br>`);
+                        });
                 } else {
                     bodyElement.append("Daten konnten nicht geladen werden, Status " + xhr.status + " - " + xhr.statusText)
                 }
@@ -32,6 +57,10 @@
 </head>
 
 <body>
+    <main>
+    <ul>
+    </ul>
+    </main>
 </body>
 
 </html>
